@@ -1,7 +1,7 @@
 """Unsupervised kNN distance: train-only scaling, 20k references, seeds 0-4.
 
-Tune k and Time inclusion using validation mean AUPRC. A single 50-neighbour
-query supplies all candidate k values. Raw k=10 with Time is a scaling control.
+Tune k using validation mean AUPRC; Time is kept as a feature (DROP_TIME_OPTIONS).
+A single 50-neighbour query supplies all candidate k values. Raw k=10 with Time is a scaling control.
 """
 import sys
 from pathlib import Path
@@ -18,12 +18,13 @@ RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "figures"
 KS = (1, 5, 10, 20, 50)
 REFERENCE_SIZE = 20000
+DROP_TIME_OPTIONS = (False,)    # team decision: kNN keeps Time (use (False, True) to compare)
 
 
 def main():
     prepare_dirs()
     rows, seed_zero_scores = [], {}
-    for drop_time in (False, True):
+    for drop_time in DROP_TIME_OPTIONS:
         X_train, _, X_val, y_val = load_train_val(
             drop_cols=("Time",) if drop_time else ())
         for seed in SEEDS:

@@ -21,13 +21,20 @@ The helper functions below are used by the comparison itself.
 |---|---|---|
 | IF default | 100 trees, max_samples=256, seed=0, raw features incl. Time | −score_samples |
 | IF tuned | 200 trees, max_samples=4096, seed=0, raw features incl. Time | −score_samples |
-| kNN distance | StandardScaler on full train; drop Time; k=50, Euclidean brute force, n_jobs=−1; 20,000 references sampled without replacement by NumPy default_rng(0) | kth-neighbour distance |
+| kNN distance | StandardScaler on full train; keep Time (team decision, changed from drop Time after the final test run); k=50, Euclidean brute force, n_jobs=−1; 20,000 references sampled without replacement by NumPy default_rng(0) | kth-neighbour distance |
 | Logistic | StandardScaler → LogisticRegression(C=10, class_weight=None, max_iter=3000, solver=lbfgs, random_state=0); keep Time | predict_proba[:,1] |
 | XGBoost | n_estimators=300, max_depth=3, learning_rate=.05, subsample=.8, colsample_bytree=.8, min_child_weight=1, reg_lambda=1, tree_method=hist, eval_metric=logloss, scale_pos_weight=1, random_state=0, n_jobs=4; raw features incl. Time | predict_proba[:,1] |
 
 XGBoost and logistic use training labels. IF and kNN use no labels. Random-model
 means/stds use seeds 0–4; all frozen business policies use seed 0, selected in advance.
 Logistic LBFGS is deterministic, so its displayed std=0 does not quantify uncertainty.
+
+**kNN and Time.** The kNN validation results (`knn_*_val*.csv`, `failure_overlap_val.csv`)
+now use Time as a feature; k=50 is still the best (val AUPRC .1729 vs .1733 without Time).
+The single final test run (commit 3599a1f) and the files derived from the earlier
+comparison (`baselines_compare_val*`, `fraud_cost_val.csv`, `fraud_amount_budget_val.csv`,
+`failure_*_val` other than the overlap file, `final_test_*`, `summary_val_test.*`) were produced
+with kNN WITHOUT Time and were not regenerated; the test set is not rerun.
 
 A final-script implementation can use the following pattern with C's already-loaded
 final-evaluation features; this handoff does not load test data:

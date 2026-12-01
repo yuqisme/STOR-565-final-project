@@ -5,8 +5,8 @@ random AUPRC=.001657. No real test data were extracted/read. PCA was dropped
 because V1–V28 are already PCA outputs. Metrics use `eval_utils`.
 Logistic: train-only StandardScaler → LBFGS, max_iter=3000; selected C=10,
 class_weight=None from 5 C values × 2 weights. kNN: train-only standardization,
-20,000 label-free references; selected k=50 without Time from 5 k values × Time
-inclusion. XGBoost: 300 depth-3 histogram trees, learning_rate=.05, row/column
+20,000 label-free references; selected k=50 from 5 k values, Time kept as a feature
+(an earlier version selected k=50 without Time; AUPRC .1733 vs .1729 with Time). XGBoost: 300 depth-3 histogram trees, learning_rate=.05, row/column
 sampling=.8; selected scale_pos_weight=1 over 598.419. IF tuning uses C's grid.
 
 **Results.** AUPRC mean ± sample std and mean recalls over seeds 0–4; logistic

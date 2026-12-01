@@ -10,7 +10,7 @@
     },
     "kNN distance": {
       "k": 50,
-      "drop_time": true,
+      "drop_time": false,
       "standardized": true,
       "reference_size": 20000
     },

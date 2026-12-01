@@ -38,7 +38,7 @@ Because fraud is extremely rare (about 0.17% of transactions), accuracy is misle
 │   ├── tune_if.py               # C: IF grid over psi x n_estimators (validation only)
 │   ├── scaling_experiment.py    # C: scaling experiment (IF vs kNN)
 │   ├── baseline_utils.py        # D: shared kNN / logistic / XGBoost estimators, helpers
-│   ├── run_knn.py               # D: kNN distance tuning (k, Time)
+│   ├── run_knn.py               # D: kNN distance tuning (k; Time kept)
 │   ├── run_logistic.py          # D: logistic regression tuning (C, class weight)
 │   ├── run_xgboost.py           # D: XGBoost tuning (scale_pos_weight)
 │   ├── compare_baselines.py     # D: refit selected models, comparison table, failure cases
