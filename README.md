@@ -140,6 +140,8 @@ with the committed `results/*.csv`:
   2026-12-05 because kNN now keeps `Time` (see below); only the kNN test numbers changed.
   `make_summary.py` runs on the committed test results.
 
+Final checks: Python 3.14, scikit-learn 1.9.1. `results/baselines_selected.json` was produced with Python 3.9, scikit-learn 1.6.
+
 ```bash
 python src/make_random_split.py   # one-time (or use the Drive files): data/random_split/
 python src/check_split.py         # confirm the split
