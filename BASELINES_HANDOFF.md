@@ -37,8 +37,9 @@ kNN rows of `baselines_compare_val*`, `fraud_cost_val.csv`, `fraud_amount_budget
 `baselines_selected.json`) stay as frozen, because the rerun used newer library versions and
 changed XGBoost slightly. The aggregate files (`failure_counts_val.csv`, `failure_cases_val.csv`)
 and the comparison/cost/budget/failure figures come from that rerun, so their XGBoost part uses
-the newer libraries. The single final test run (commit 3599a1f) and `final_test_*`,
-`summary_val_test.*` were produced with kNN WITHOUT Time; the test set is not rerun.
+the newer libraries. The final test (first run at commit 3599a1f, kNN without Time) was re-run once on
+2026-12-05 with kNN keeping Time; `final_test_*` and `summary_val_test.*` now hold that run
+(only kNN's test numbers changed). The test set is not to be run again.
 
 A final-script implementation can use the following pattern with C's already-loaded
 final-evaluation features; this handoff does not load test data:
