@@ -31,10 +31,14 @@ Logistic LBFGS is deterministic, so its displayed std=0 does not quantify uncert
 
 **kNN and Time.** The kNN validation results (`knn_*_val*.csv`, `failure_overlap_val.csv`)
 now use Time as a feature; k=50 is still the best (val AUPRC .1729 vs .1733 without Time).
-The single final test run (commit 3599a1f) and the files derived from the earlier
-comparison (`baselines_compare_val*`, `fraud_cost_val.csv`, `fraud_amount_budget_val.csv`,
-`failure_*_val` other than the overlap file, `final_test_*`, `summary_val_test.*`) were produced
-with kNN WITHOUT Time and were not regenerated; the test set is not rerun.
+`compare_baselines.py` and `fraud_amount_analysis.py` were rerun for this change, but only the
+kNN rows of `baselines_compare_val*`, `fraud_cost_val.csv`, `fraud_amount_budget_val.csv` and
+`failure_by_model_val.csv` were kept; all other models' rows (and the environment versions in
+`baselines_selected.json`) stay as frozen, because the rerun used newer library versions and
+changed XGBoost slightly. The aggregate files (`failure_counts_val.csv`, `failure_cases_val.csv`)
+and the comparison/cost/budget/failure figures come from that rerun, so their XGBoost part uses
+the newer libraries. The single final test run (commit 3599a1f) and `final_test_*`,
+`summary_val_test.*` were produced with kNN WITHOUT Time; the test set is not rerun.
 
 A final-script implementation can use the following pattern with C's already-loaded
 final-evaluation features; this handoff does not load test data:
