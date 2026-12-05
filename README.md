@@ -43,6 +43,7 @@ Because fraud is extremely rare (about 0.17% of transactions), accuracy is misle
 │   ├── run_xgboost.py           # D: XGBoost tuning (scale_pos_weight)
 │   ├── compare_baselines.py     # D: refit selected models, comparison table, failure cases
 │   ├── fraud_amount_analysis.py # D: review budgets and cost policies (raw Amount)
+│   ├── failure_figure.py        # D: report Section 5 numbers and Figure 3 (validation)
 │   ├── final_test.py            # C: the single final test-set run (needs --run-final-test)
 │   ├── make_summary.py          # C: validation + test results in one table and figure
 │   ├── toy_1d.py                # A: 1-2-3-4-100 toy example (exact E[h], score)
@@ -150,6 +151,7 @@ python src/run_logistic.py        # D: logistic tuning, writes results/logistic_
 python src/run_xgboost.py         # D: XGBoost tuning, writes results/xgboost_selected.json
 python src/compare_baselines.py   # D: needs the three selected-config files and tune_if.py output
 python src/fraud_amount_analysis.py  # D: run after compare_baselines.py (uses its score cache)
+python src/failure_figure.py      # D: report Section 5 + Figure 3, validation, ~1 min
 python src/toy_1d.py              # slides: 1-2-3-4-100 toy example, a few seconds
 python src/demo_2d.py             # slides: 2D isolation demo figures, a few seconds
 ```
