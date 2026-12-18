@@ -1,6 +1,16 @@
 # STOR 565: Isolation Forest for Credit Card Fraud Detection
 
-STOR 565 group project: We study **Isolation Forest (IF)** as an unsupervised anomaly
+**Final report:** [Isolation Forest for Credit Card Fraud Detection (PDF)](report/Isolation_Forest_for_Credit_Card_Fraud_Detection.pdf)
+· UNC Chapel Hill, STOR 565 Machine Learning, Fall 2026 · Group 3
+
+**Key findings (test set, 95 frauds among 56,746 transactions; mean over 5 seeds):**
+
+- Isolation Forest finds frauds without using labels: tuned IF reaches AUPRC 0.243, about 140 times the random baseline of 0.0017, and finds about a quarter of the frauds in the top 95 transactions.
+- Tuning the subsample size from the paper's default (psi = 256) to psi = 4096 roughly doubles AUPRC (0.118 to 0.243); we have not explained why.
+- IF and a kNN-distance detector find about the same share of frauds at the top of the ranking, but IF needs no choice of feature scaling: rescaling a feature leaves IF unchanged while raw kNN moves from AUPRC 0.003 to 0.433.
+- About half of the validation frauds (51 of 94) are missed by both methods in their top 200; 15 of them look like normal transactions on the two most informative features.
+
+We study **Isolation Forest (IF)** as an unsupervised anomaly
 detector on the credit card fraud dataset and compare it with kNN distance
 (unsupervised), logistic regression and XGBoost (supervised references).
 PCA reconstruction was dropped because V1–V28 are already PCA-transformed.
@@ -10,13 +20,14 @@ Because fraud is extremely rare (about 0.17% of transactions), accuracy is misle
 
 ## Team
 
-| Role | Member | Main responsibility |
-|---|---|---|
-| A: Method lead | TODO | IF math, 2D demo, sensitivity analysis |
-| B: Data lead | Thu Nguyen | Data loading, split, EDA, data documentation |
-| C: Evaluation & IF lead | Yuqi Peng | Evaluation function, IF runs, scaling experiment, final test run |
-| D: Baselines lead | Zihan Zhao | kNN distance, logistic regression, XGBoost, failure and fraud-amount analysis |
-| E: Integration lead | TODO | Repo, README, AI-use log, slides, report |
+| Member | Main responsibility |
+|---|---|
+| Thi Anh Thu Nguyen | Data loading, split, EDA, data documentation; report introduction, data and evaluation plan |
+| Jingran Wang | IF method and mathematics, 1D/2D demonstration figures, reproducibility check and repository integration (split check, requirements, AI-use log); report method section and references |
+| Yuqi Peng | Evaluation function, IF runs and tuning, scaling experiment, final test run, README; report experiments and LaTeX assembly |
+| Zihan Zhao | kNN, logistic regression and XGBoost baselines, failure and fraud-amount analysis; report failure analysis and limitations |
+
+The role letters (A–E) in file comments and the AI-use log refer to the original division of work.
 
 ## Repository structure
 
@@ -24,6 +35,7 @@ Because fraud is extremely rare (about 0.17% of transactions), accuracy is misle
 .
 ├── README.md
 ├── requirements.txt
+├── report/                      # final report (PDF)
 ├── AI_USE_LOG.md                # E: running AI-use log (team appendix)
 ├── AI_USE_NOTES_D.md            # D: AI-use notes for the baselines
 ├── BASELINES_NOTES.md           # D: baseline findings (validation)
@@ -71,7 +83,7 @@ We use the Credit Card Fraud Detection dataset provided by the Machine Learning 
 
 - **Source:** https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 - **Access date:** November 5, 2026
-- **License:** Open Database License (ODbL) — confirm against the Kaggle dataset page.
+- **License:** Open Database License (ODbL); contents under the Database Contents License.
 - **Dataset size:** 284,807 transactions, including 492 fraudulent transactions (0.1727%).
 - **Features:** `Time`, `V1`–`V28` (PCA-transformed and anonymized), and `Amount`.
 - **Target:** `Class` (0 = legitimate, 1 = fraud).
@@ -214,10 +226,10 @@ the seed std is not a confidence interval. See `BASELINES_NOTES.md` for baseline
 | 11/9 | First results table (IF + 3 baselines) and 2D demo figure | done |
 | 11/10 | Tuning and scaling experiment done | done |
 | 11/11 | Final test run, results frozen | done |
-| 12/05 | kNN keeps `Time`; final test re-run once (only kNN changed) | done |
-| 11/14 | Slide draft submitted (due 11/16) | |
-| 11/23 | Presentation | |
-| 12/5 | Report, code, README, and AI-use appendix due (11:59 p.m.) | |
+| 11/14 | Slide draft submitted | done |
+| 11/23 | Presentation | done |
+| 12/5 | kNN keeps `Time`; final test re-run once (only kNN changed) | done |
+| 12/5 | Report, code, README and AI-use appendix submitted | done |
 
 ## AI use
 
